@@ -195,7 +195,7 @@ async def update_user(user_id: str, data: Dict[str, Any] = Body(...)):
         raise HTTPException(status_code=404, detail="User not found")
     
     user = await db.users.find_one({"id": user_id})
-    return user
+    return remove_object_id(user)
 
 # ============ PRODUCT ENDPOINTS ============
 
