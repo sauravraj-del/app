@@ -113,13 +113,23 @@ class Wallet(BaseModel):
 def generate_otp():
     return ''.join(random.choices(string.digits, k=6))
 
+def remove_object_id(doc):
+    """Remove MongoDB ObjectId from document"""
+    if doc and '_id' in doc:
+        del doc['_id']
+    return doc
+
+def remove_object_ids(docs):
+    """Remove MongoDB ObjectId from list of documents"""
+    return [remove_object_id(doc) for doc in docs]
+
 async def get_or_create_wallet(user_id: str):
     wallet = await db.wallets.find_one({"user_id": user_id})
     if not wallet:
         wallet_obj = Wallet(user_id=user_id)
         await db.wallets.insert_one(wallet_obj.dict())
         return wallet_obj.dict()
-    return wallet
+    return remove_object_id(wallet)
 
 # ============ AUTH ENDPOINTS ============
 
