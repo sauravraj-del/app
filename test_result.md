@@ -101,3 +101,186 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: Build a water jar subscription mobile app with core MVP features (auth, product catalog, orders, basic subscriptions, time-slot booking, wallet)
+
+backend:
+  - task: "Auth OTP Send"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "OTP send endpoint implemented and tested with curl. Returns OTP for development."
+  
+  - task: "Auth OTP Verify"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "OTP verify endpoint implemented. Creates user if not exists, creates wallet automatically."
+  
+  - task: "Products API"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Products GET endpoint working. Fixed ObjectId serialization issue. Seed data created."
+  
+  - task: "Time Slots API"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Time slots API implemented with auto-creation of default slots, needs testing"
+  
+  - task: "Orders API"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Order creation and listing implemented with subscription auto-creation, needs testing"
+  
+  - task: "Subscriptions API"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Subscription CRUD endpoints implemented (list, pause, resume, cancel), needs testing"
+  
+  - task: "Wallet API"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Wallet balance, transactions, and credit endpoints implemented, needs testing"
+
+frontend:
+  - task: "Auth Flow (Splash, Login, OTP)"
+    implemented: true
+    working: "NA"
+    file: "app/(auth)/*.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Auth screens created with role selection (consumer/corporate), OTP flow, AsyncStorage for user session"
+  
+  - task: "Home Screen with Product Catalog"
+    implemented: true
+    working: "NA"
+    file: "app/(tabs)/home.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Home screen with product grid, add to cart functionality, refresh control"
+  
+  - task: "Orders Screen"
+    implemented: true
+    working: "NA"
+    file: "app/(tabs)/orders.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Orders listing screen with status badges, time slots display"
+  
+  - task: "Subscriptions Screen"
+    implemented: true
+    working: "NA"
+    file: "app/(tabs)/subscriptions.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Subscriptions management screen with pause/resume/cancel actions, streak display"
+  
+  - task: "Wallet Screen"
+    implemented: true
+    working: "NA"
+    file: "app/(tabs)/wallet.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Wallet screen with balance card, transaction history"
+  
+  - task: "Profile Screen"
+    implemented: true
+    working: "NA"
+    file: "app/(tabs)/profile.tsx"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Profile screen with user info, menu items, logout functionality"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Auth OTP Send"
+    - "Auth OTP Verify"
+    - "Products API"
+    - "Time Slots API"
+    - "Orders API"
+    - "Subscriptions API"
+    - "Wallet API"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: "Core MVP backend implemented with all APIs. Fixed ObjectId serialization issue. All endpoints ready for comprehensive testing. Please test: 1) Auth flow (send OTP, verify OTP), 2) Products listing, 3) Time slots (get slots for a date, reserve slot), 4) Orders (create order with subscription items), 5) Subscriptions (list, pause, resume, cancel), 6) Wallet (get balance, transactions, credit). Test user_id: 691030a9a73e6e34d59f9aa3"
