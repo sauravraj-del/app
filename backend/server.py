@@ -329,9 +329,9 @@ async def get_subscriptions(user_id: str):
     for sub in subscriptions:
         product = await db.products.find_one({"id": sub["product_id"]})
         if product:
-            sub["product"] = product
+            sub["product"] = remove_object_id(product)
     
-    return subscriptions
+    return remove_object_ids(subscriptions)
 
 @api_router.patch("/subscriptions/{subscription_id}")
 async def update_subscription(subscription_id: str, data: Dict[str, Any] = Body(...)):
