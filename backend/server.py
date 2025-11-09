@@ -368,7 +368,7 @@ async def get_wallet(user_id: str):
 @api_router.get("/wallet/{user_id}/transactions")
 async def get_transactions(user_id: str):
     transactions = await db.wallet_transactions.find({"user_id": user_id}).sort("created_at", -1).to_list(100)
-    return transactions
+    return remove_object_ids(transactions)
 
 @api_router.post("/wallet/{user_id}/credit")
 async def credit_wallet(user_id: str, data: Dict[str, Any] = Body(...)):
