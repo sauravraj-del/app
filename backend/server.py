@@ -206,18 +206,14 @@ async def get_products(category: Optional[str] = None):
         query["category"] = category
     
     products = await db.products.find(query).to_list(100)
-    # Remove _id field for JSON serialization
-    for product in products:
-        if '_id' in product:
-            del product['_id']
-    return products
+    return remove_object_ids(products)
 
 @api_router.get("/products/{product_id}")
 async def get_product(product_id: str):
     product = await db.products.find_one({"id": product_id})
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
-    return product
+    return remove_object_id(product)
 
 @api_router.post("/products")
 async def create_product(product: Product):
