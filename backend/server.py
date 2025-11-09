@@ -183,7 +183,7 @@ async def get_user(user_id: str):
     user = await db.users.find_one({"id": user_id})
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
-    return user
+    return remove_object_id(user)
 
 @api_router.put("/auth/user/{user_id}")
 async def update_user(user_id: str, data: Dict[str, Any] = Body(...)):
