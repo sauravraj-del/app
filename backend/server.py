@@ -344,7 +344,7 @@ async def update_subscription(subscription_id: str, data: Dict[str, Any] = Body(
         raise HTTPException(status_code=404, detail="Subscription not found")
     
     subscription = await db.subscriptions.find_one({"id": subscription_id})
-    return subscription
+    return remove_object_id(subscription)
 
 @api_router.delete("/subscriptions/{subscription_id}")
 async def cancel_subscription(subscription_id: str):
