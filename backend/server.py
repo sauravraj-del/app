@@ -310,7 +310,7 @@ async def create_order(order_data: Dict[str, Any] = Body(...)):
 @api_router.get("/orders")
 async def get_orders(user_id: str):
     orders = await db.orders.find({"user_id": user_id}).sort("created_at", -1).to_list(100)
-    return orders
+    return remove_object_ids(orders)
 
 @api_router.get("/orders/{order_id}")
 async def get_order(order_id: str):
