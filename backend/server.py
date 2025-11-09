@@ -196,6 +196,10 @@ async def get_products(category: Optional[str] = None):
         query["category"] = category
     
     products = await db.products.find(query).to_list(100)
+    # Remove _id field for JSON serialization
+    for product in products:
+        if '_id' in product:
+            del product['_id']
     return products
 
 @api_router.get("/products/{product_id}")
