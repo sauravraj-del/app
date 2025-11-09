@@ -240,7 +240,7 @@ async def get_slots(date: str):
             await db.time_slots.insert_one(slot.dict())
             slots.append(slot.dict())
     
-    return slots
+    return remove_object_ids(slots)
 
 @api_router.post("/slots/reserve")
 async def reserve_slot(data: Dict[str, Any] = Body(...)):
